@@ -58,7 +58,7 @@
   table.anom th,table.anom td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
   table.anom th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
   .anomwrap{max-height:300px;overflow:auto}
-  .tag{display:inline-block;width:10px;height:10px;background:#f97316;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:6px}
+  .tag{display:inline-block;width:10px;height:10px;background:#7c3aed;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:6px}
   @media print{
     :root{--bg:#fff;--card:#fff;--text:#111;--muted:#555;--border:#ccc}
     #uploadCard,#rangeCard,.noprint,header p{display:none !important}
@@ -252,7 +252,7 @@
     const pid = $('pid').value.trim();
     $('metrics').insertAdjacentHTML('beforeend',
       `<section class="card"><div class="row" style="justify-content:space-between;align-items:center">
-         <div><h2 style="margin-bottom:4px">Results${pid?` — ${esc(pid)}`:''}</h2>
+         <div><h2 style="margin-bottom:4px">Results${pid?` — Participant ${esc(pid)}`:''}</h2>
          <div class="meta" style="margin:0">Study window: ${fmt(s)} → ${fmt(e)}</div></div>
          <button class="secondary small noprint" data-print="1">Print / Save PDF</button></div></section>`);
     const endIncl = e + 59999;
@@ -287,8 +287,8 @@
         ${stat('#3b82f6','MINIMUM',`${t}-min`,`${v.min} ${u}`,'at '+fmt(minRow.t))}
         ${stat('#e0405a','MAXIMUM',`${t}-max`,`${v.max} ${u}`,'at '+fmt(maxRow.t))}
         ${stat('#10b981','AVERAGE',`${t}-avg`,`${v.avg.toFixed(1)} ${u}`,`SD ${v.sd.toFixed(1)}`)}
-        ${stat('#8b5cf6','READINGS',`${t}-cnt`,v.rows.length.toLocaleString(),`Median ${med}`)}
-        ${stat('#f97316','ANOMALIES',`${t}-anom`,'–','')}
+        ${stat('#f59e0b','READINGS',`${t}-cnt`,v.rows.length.toLocaleString(),`Median ${med}`)}
+        ${stat('#7c3aed','ANOMALIES',`${t}-anom`,'–','')}
         ${t==='spo2'?stat('#ef4444','BELOW LIMIT',`${t}-below`,'–',''):''}
       </div>
       <div class="row noprint" style="margin-bottom:12px">
@@ -375,8 +375,8 @@
     ];
     if(on){
       if(lim!==null) ds.push({label:`Low limit (${lim}%)`,data:[{x:s,y:lim},{x:e,y:lim}],borderColor:'#ef4444',borderDash:[4,3],borderWidth:1.2,pointRadius:0,fill:false});
-      ds.push({label:`Anomalies (${A.length})`,isAnom:true,data:A,showLine:false,pointStyle:'triangle',pointRadius:8,pointHoverRadius:10,
-        borderWidth:1.5,pointBackgroundColor:'#f97316',pointBorderColor:'#ffffff',backgroundColor:'#f97316',borderColor:'#f97316'});
+      ds.push({label:`Anomalies (${A.length})`,isAnom:true,order:-1,data:A,showLine:false,pointStyle:'triangle',pointRadius:12,pointHoverRadius:15,
+        borderWidth:2.5,pointBackgroundColor:'#7c3aed',pointBorderColor:'#ffffff',backgroundColor:'#7c3aed',borderColor:'#ffffff'});
     }
     const yopt = t==='spo2'
       ? {max:100, suggestedMin:Math.floor(Math.min(min-3, on&&lim!==null?lim-1:min-3))}
